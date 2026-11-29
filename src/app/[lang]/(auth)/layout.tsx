@@ -7,7 +7,7 @@ import { getT } from "@/i18n/server";
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const t = await getT();
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-12">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 pb-[calc(3rem+var(--safe-bottom))] pt-[calc(3rem+var(--safe-top))]">
       {/* Discreet backdrop: hairline grid fading out, faint accent glow */}
       <div
         aria-hidden

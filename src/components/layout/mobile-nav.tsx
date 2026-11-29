@@ -20,7 +20,7 @@ export function MobileNav({ nav }: { nav: ReactNode }) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-overlay data-[state=open]:animate-fade-in lg:hidden" />
-        <Dialog.Content className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-canvas shadow-2xl data-[state=open]:animate-fade-in focus:outline-none lg:hidden">
+        <Dialog.Content className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-canvas pb-(--safe-bottom) pl-(--safe-left) pt-(--safe-top) shadow-2xl data-[state=open]:animate-fade-in focus:outline-none lg:hidden">
           <Dialog.Title className="sr-only">{t.shell.mobileNav.title}</Dialog.Title>
           <Dialog.Description className="sr-only">{t.shell.mobileNav.description}</Dialog.Description>
           <div className="flex h-14 items-center justify-between px-4">

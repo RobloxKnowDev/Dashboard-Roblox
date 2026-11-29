@@ -37,12 +37,18 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t.shell.description,
     // Private application: never index.
     robots: { index: false, follow: false },
+    // Installed on an iPhone home screen: full screen, the status bar over the dark canvas.
+    appleWebApp: { capable: true, title: siteConfig.name, statusBarStyle: "black-translucent" },
+    // iOS would turn figures (revenue, visits) into phone-number links.
+    formatDetection: { telephone: false },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0c0c0e",
+  themeColor: siteConfig.themeColor,
   colorScheme: "dark",
+  // Draw under the notch and home bar; the safe-area padding (--safe-* in globals.css) keeps content clear.
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {

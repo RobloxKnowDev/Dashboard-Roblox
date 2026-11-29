@@ -65,7 +65,7 @@ export function Sidebar({ nav }: { nav: ReactNode }) {
   return (
     <aside
       className={cn(
-        "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-canvas transition-[width] duration-200 ease-out lg:flex",
+        "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-canvas pb-(--safe-bottom) pt-(--safe-top) transition-[width] duration-200 ease-out lg:flex",
         collapsed ? "w-[64px]" : "w-60",
       )}
     >

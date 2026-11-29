@@ -2,6 +2,7 @@
 
 Application web privée de pilotage du studio : jeux Roblox, projets, tâches, agents IA, veille marché, finances.
 Nom : **Nexya Studio** (`src/config/site.ts`, seul endroit où il est écrit). Logo : `public/brand/` (`nexya-mark.png` transparent pour l'interface, `nexya-logo.png`), affiché par `src/components/layout/logo.tsx` ; icônes d'onglet `src/app/icon.png` et `apple-icon.png` (logo sur fond sombre).
+Application sur téléphone : `src/app/manifest.ts` (servi à `/manifest.webmanifest`, laissé passer par le proxy) + `appleWebApp` dans le layout racine ; sur iPhone, Safari → Partager → « Sur l'écran d'accueil » ouvre le dashboard en plein écran. Icônes d'app : `public/brand/app-icon-192.png`, `app-icon-512.png`, `app-icon-maskable-512.png` (Android, logo réduit dans la zone sûre).
 
 ## 1. Stack
 

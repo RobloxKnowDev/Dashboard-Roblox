@@ -61,7 +61,7 @@ export default async function AppLayout({ children }: LayoutProps<"/[lang]">) {
                 </>
               }
             />
-            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+            <main id="main" tabIndex={-1} className="flex-1 pb-(--safe-bottom) focus:outline-none">
               <Suspense fallback={<PageSkeleton />}>
                 <AccessGate>{children}</AccessGate>
               </Suspense>

@@ -16,7 +16,7 @@ type TopbarProps = {
 
 export function Topbar({ nav, switcher, actions }: TopbarProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-md md:px-6">
+    <header className="sticky top-0 z-30 flex h-[calc(3.5rem+var(--safe-top))] shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 pt-(--safe-top) backdrop-blur-md md:px-6">
       <MobileNav nav={nav} />
       <SidebarToggle />
       {switcher}

@@ -92,6 +92,15 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /*
+     * Phone safe areas (notch, status bar, home bar): non-zero only on such
+     * screens, since the viewport uses viewport-fit=cover. Fixed and sticky
+     * elements pad themselves with these (top bar, sidebar, drawer, dialogs).
+     */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
   }
 
   html {
@@ -99,6 +108,9 @@
   }
 
   body {
+    /* Landscape phone: keep the page clear of the notch on either side */
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
     background-color: var(--color-canvas);
     color: var(--color-fg);
     font-family: var(--font-sans);

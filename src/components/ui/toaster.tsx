@@ -8,6 +8,13 @@ export function Toaster() {
     <Sonner
       theme="dark"
       position="bottom-right"
+      // Sonner's default gaps (24px, 16px on phones) plus the home bar / notch.
+      offset={{ bottom: "calc(24px + var(--safe-bottom))", right: "calc(24px + var(--safe-right))" }}
+      mobileOffset={{
+        bottom: "calc(16px + var(--safe-bottom))",
+        left: "calc(16px + var(--safe-left))",
+        right: "calc(16px + var(--safe-right))",
+      }}
       closeButton
       toastOptions={{
         classNames: {
