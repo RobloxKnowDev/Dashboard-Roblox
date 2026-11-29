@@ -63,19 +63,21 @@ tools/agents/share.mjs (capture Studio / Blender ou fichier) ──▶ POST /api
 
 ## Missions et rôles
 
-Le pilote choisit un dossier de projet, un rôle et écrit la mission. Le pont lance `claude -p --permission-mode auto` dans ce dossier avec les consignes du rôle (`src/features/agents/roles.ts`, ajoutées au prompt système) :
+Le pilote choisit un dossier de projet, un rôle et écrit la mission. Le dossier n'est jamais pré-rempli (choix du studio du 29/11/2026, après une mission partie par erreur dans le dossier du dashboard, donc sans projet ni Rojo) : on le tape ou on clique sur un dossier récent. Le pont lance `claude -p --permission-mode auto` dans ce dossier avec les consignes du rôle (`src/features/agents/roles.ts`, ajoutées au prompt système).
+
+**Travailler vite** (règle commune, choix du studio du 29/11/2026) : l'agent fait ce qui est demandé, sans contenu en plus, fait un contrôle rapide (console, état lu avec `execute_luau`, un playtest au plus si besoin) et rend compte ; la personne teste et renvoie ses corrections par message. **Aucune capture d'écran ni vidéo** pour vérifier son travail, sauf si la consigne le demande ; un outil bloqué ou en échec deux fois n'est pas relancé. Seuls les rôles visuels (UI, Build, Art 3D) partagent **une capture finale** (capture de fenêtre du pont, pas `screen_capture` du MCP, qui peut rester bloqué 5 min).
 
 | Rôle | Spécialité |
 |---|---|
 | Général | N'importe quelle tâche |
 | Manager | Dirige l'équipe d'un jeu (lancé par « Nouveau jeu », voir plus bas) : planifie, délègue, vérifie, rend compte. Ne code pas |
 | Game designer | `docs/Game Design.md` : boucle, 90 premières secondes, progression, monétisation dès le lancement, rétention, métriques, guide de style |
-| Build | Maps, niveaux, décors dans Studio |
-| UI | Interfaces Roblox, vérifiées en playtest avec `screen_capture` (téléphone, tablette, PC), **capture finale partagée sur le dashboard** |
+| Build | Maps, niveaux, décors dans Studio, **capture finale partagée sur le dashboard** |
+| UI | Interfaces Roblox pensées pour téléphone, tablette et PC (tailles vérifiées par leurs propriétés), **capture finale partagée sur le dashboard** |
 | SFX | Sons choisis dans la bibliothèque Gamemaster, copiés dans les assets du jeu, déclarés dans `Sounds.luau`, joués avec `Sfx` |
 | Scripts | Luau dans les fichiers du projet (Services/Controllers), synchronisé par Rojo, testé en playtest |
-| QA | Teste comme un nouveau joueur et signale les bugs avec étapes de reproduction |
-| Art 3D | Blender (MCP), rendu partagé sur le dashboard |
+| QA | Teste comme un nouveau joueur (plusieurs playtests permis, sans capture) et signale les bugs avec étapes de reproduction |
+| Art 3D | Blender (MCP), **rendu final partagé sur le dashboard** |
 
 - **Mode de permissions auto** (choix du studio) : Claude agit seul, les actions risquées sont bloquées par le classifieur de Claude Code.
 - Le pont retire `ANTHROPIC_API_KEY` de l'environnement : les missions utilisent la connexion Claude Code du PC (abonnement), pas les crédits API.

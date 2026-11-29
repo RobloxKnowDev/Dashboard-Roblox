@@ -352,7 +352,8 @@ export function NewMissionButton({ folders }: { folders: string[] }) {
   const m = t.agents.mission;
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [cwd, setCwd] = useState(folders[0] ?? "");
+  // No folder pre-filled: a mission started in the wrong folder works without the game's project and Rojo.
+  const [cwd, setCwd] = useState("");
   const [role, setRole] = useState<MissionRole>("general");
   const [instruction, setInstruction] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -370,6 +371,7 @@ export function NewMissionButton({ folders }: { folders: string[] }) {
       toast.success(m.started);
       setOpen(false);
       setInstruction("");
+      setCwd("");
       if (result.data) router.push(`/agents/${result.data.agentId}`);
     });
 
@@ -412,7 +414,7 @@ export function NewMissionButton({ folders }: { folders: string[] }) {
             ))}
           </datalist>
         </Field>
-        {folders.length > 1 ? (
+        {folders.length > 0 ? (
           <div className="-mt-2 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
             <span>{m.recentFolders}</span>
             {folders.slice(0, 6).map((folder) => (
